@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>NDR Streamlives | High-End Streaming</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NDR Streamlives | High-End Desktop Streaming</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
@@ -13,8 +13,7 @@
             font-family: 'Plus Jakarta Sans', sans-serif; 
             background-color: #050507; 
             color: #ffffff;
-            overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
+            overflow: hidden;
         }
         .bg-glow {
             position: fixed;
@@ -22,11 +21,10 @@
             background: radial-gradient(circle at 50% -20%, #2e1065 0%, #050507 70%);
             z-index: -1;
         }
-        .redy-card {
-            background: rgba(20, 10, 30, 0.6);
-            backdrop-filter: blur(12px);
+        .glass-panel {
+            background: rgba(15, 5, 25, 0.7);
+            backdrop-filter: blur(20px);
             border: 1px solid rgba(88, 28, 135, 0.3);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
         .redy-input {
             background-color: rgba(5, 5, 7, 0.8);
@@ -43,318 +41,263 @@
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             border: 1px solid rgba(255,255,255,0.1);
         }
-        .active-tab {
-            background-color: #4c1d95;
-            color: white;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        .redy-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(88, 28, 135, 0.4);
         }
         .pro-gradient {
             background: linear-gradient(45deg, #8b5cf6, #d946ef);
-            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
         }
         .hidden { display: none; }
-        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .sidebar-item {
+            transition: all 0.2s ease;
+            cursor: pointer;
+            color: #94a3b8;
+        }
+        .sidebar-item:hover, .sidebar-item.active {
+            background: rgba(88, 28, 135, 0.3);
+            color: white;
+        }
+        .video-container {
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center">
+<body class="h-screen w-screen flex">
     <div class="bg-glow"></div>
 
-    <!-- HEADER -->
-    <header class="w-full max-w-md flex items-center justify-between p-4 sticky top-0 z-50 bg-[#050507]/80 backdrop-blur-md">
-        <div class="flex items-center gap-3 group cursor-pointer" onclick="location.reload()">
-            <div class="w-10 h-10 bg-violet-600 rounded-xl flex items-center justify-center text-white font-bold shadow-lg group-hover:rotate-6 transition-transform">S</div>
-            <span class="font-bold text-xl tracking-tight text-white">NDR Streamlives</span>
-        </div>
-        <div class="flex items-center gap-3">
-            <button onclick="loginWithDiscord()" id="btn-login" class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center gap-2 hover:bg-indigo-500 transition-all">
-                <i data-lucide="message-square" class="w-3 h-3"></i> Login Discord
-            </button>
-            <button onclick="openCheckout()" class="px-3 py-1 rounded-full border border-violet-500/50 text-violet-400 text-xs font-bold flex items-center gap-1 hover:bg-violet-500/10 transition-all">
-                <i data-lucide="crown" class="w-3 h-3"></i> Pro
-            </button>
-            <button class="p-2 text-slate-400 hover:text-white transition-colors"><i data-lucide="menu" class="w-6 h-6"></i></button>
-        </div>
-    </header>
-
-    <main class="w-full max-w-md p-6 flex-1 flex flex-col items-center">
-        <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1a0a2a]/80 border border-[#3b0764] text-slate-400 text-[11px] font-medium mb-10 fade-in">
-            <span class="w-2 h-2 bg-violet-500 rounded-full animate-pulse"></span>
-            <span id="global-users">2811 pessoas online agora</span>
+    <!-- SIDEBAR -->
+    <aside class="w-72 h-full glass-panel flex flex-col p-6 z-50">
+        <div class="flex items-center gap-3 mb-12 px-2">
+            <div class="w-10 h-10 bg-violet-600 rounded-xl flex items-center justify-center text-white font-bold shadow-lg">S</div>
+            <span class="font-bold text-xl tracking-tight">NDR Stream</span>
         </div>
 
-        <div class="text-center mb-10 fade-in" style="animation-delay: 0.1s">
-            <div class="w-20 h-20 mx-auto mb-4 bg-violet-600 rounded-full flex items-center justify-center shadow-2xl shadow-violet-900/40 ring-4 ring-violet-600/20">
-                <i data-lucide="monitor" class="w-10 h-10 text-white"></i>
+        <nav class="flex-1 space-y-2">
+            <div onclick="showPage('home')" id="nav-home" class="sidebar-item active flex items-center gap-3 p-3 rounded-xl font-medium">
+                <i data-lucide="home" class="w-5 h-5"></i> Início
             </div>
-            <h1 class="text-4xl font-extrabold text-white mb-3 tracking-tight">NDR Streamlives</h1>
-            <p class="text-slate-400 text-sm leading-relaxed px-6 font-medium">
-                Compartilhe sua tela com a sua galera <br> <span class="text-slate-300">— com ou sem conta.</span>
+            <div onclick="showPage('create')" id="nav-create" class="sidebar-item flex items-center gap-3 p-3 rounded-xl font-medium">
+                <i data-lucide="plus-circle" class="w-5 h-5"></i> Criar Sala
+            </div>
+            <div onclick="showPage('join')" id="nav-join" class="sidebar-item flex items-center gap-3 p-3 rounded-xl font-medium">
+                <i data-lucide="search" class="w-5 h-5"></i> Entrar em Sala
+            </div>
+            <div onclick="openCheckout()" class="sidebar-item flex items-center gap-3 p-3 rounded-xl font-medium text-violet-400">
+                <i data-lucide="crown" class="w-5 h-5"></i> Planos Pro
+            </div>
+        </nav>
+
+        <div class="mt-auto space-y-4">
+            <div id="user-profile" class="flex items-center gap-3 p-3 rounded-2xl bg-black/40 border border-white/5">
+                <div id="user-avatar" class="w-10 h-10 rounded-full bg-slate-800 overflow-hidden"></div>
+                <div class="flex-1 overflow-hidden">
+                    <p id="user-name" class="text-sm font-bold truncate">Convidado</p>
+                    <p class="text-[10px] text-slate-500">Online</p>
+                </div>
+                <button onclick="loginWithDiscord()" id="btn-login-side" class="p-2 hover:text-violet-400 transition-colors">
+                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 h-full relative overflow-y-auto">
+        
+        <!-- HOME PAGE -->
+        <div id="page-home" class="h-full flex flex-col items-center justify-center p-12 text-center">
+            <div class="w-32 h-32 mb-8 bg-violet-600 rounded-full flex items-center justify-center shadow-2xl ring-8 ring-violet-600/20">
+                <i data-lucide="monitor" class="w-16 h-16 text-white"></i>
+            </div>
+            <h1 class="text-6xl font-black mb-4 tracking-tighter">NDR Streamlives</h1>
+            <p class="text-slate-400 text-xl max-w-2xl leading-relaxed mb-12">
+                A experiência definitiva de compartilhamento de tela. <br>
+                <span class="text-violet-400 font-semibold">Baixa latência, alta fidelidade e zero burocracia.</span>
             </p>
+            <div class="flex gap-4">
+                <button onclick="showPage('create')" class="redy-btn-primary px-8 py-4 rounded-2xl font-bold text-lg flex items-center gap-2">
+                    Começar Agora <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+                <button onclick="showPage('join')" class="px-8 py-4 rounded-2xl border border-white/10 font-bold text-lg hover:bg-white/5 transition-all">
+                    Assistir Live
+                </button>
+            </div>
         </div>
 
-        <div id="action-tabs" class="w-full redy-card rounded-3xl p-1.5 flex mb-8 fade-in" style="animation-delay: 0.2s">
-            <button id="tab-create" onclick="switchTab('create')" class="flex-1 py-3 rounded-2xl text-sm font-bold transition-all active-tab">Criar sala</button>
-            <button id="tab-join" onclick="switchTab('join')" class="flex-1 py-3 rounded-2xl text-sm font-bold transition-all text-slate-500">Entrar numa sala</button>
-        </div>
-
-        <div id="form-create" class="w-full space-y-6 fade-in">
-            <div class="space-y-3">
-                <label class="text-sm font-semibold text-slate-400 ml-1">Nome da sala</label>
-                <div class="flex gap-3">
-                    <input id="room-name" type="text" placeholder="Ex: filme de sexta" class="flex-1 redy-input rounded-2xl px-5 py-4 outline-none transition-all">
-                    <button onclick="createRoom()" class="redy-btn-primary px-6 py-4 rounded-2xl font-bold text-white flex items-center gap-2">
-                        Criar <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        <!-- CREATE PAGE -->
+        <div id="page-create" class="hidden h-full flex items-center justify-center p-12">
+            <div class="w-full max-w-2xl glass-panel rounded-[3rem] p-12 space-y-8">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold mb-2">Configurar Transmissão</h2>
+                    <p class="text-slate-400">Defina os detalhes da sua sala e convide seus amigos.</p>
+                </div>
+                <div class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-slate-400 ml-1">Nome da Sala</label>
+                        <input id="room-name" type="text" placeholder="Ex: Gameplay de Valorant" class="w-full redy-input rounded-2xl px-6 py-4 outline-none text-lg">
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div onclick="setPrivacy('public')" id="priv-public" class="p-6 rounded-2xl redy-card cursor-pointer border-2 border-violet-600/50 bg-violet-600/5 transition-all">
+                            <div class="flex items-center gap-3 text-white font-bold mb-2">
+                                <i data-lucide="globe" class="w-5 h-5"></i> Pública
+                            </div>
+                            <p class="text-xs text-slate-500">Qualquer pessoa com o link pode entrar.</p>
+                        </div>
+                        <div onclick="setPrivacy('private')" id="priv-private" class="p-6 rounded-2xl redy-card cursor-pointer border-2 border-transparent transition-all">
+                            <div class="flex items-center gap-3 text-slate-400 font-bold mb-2">
+                                <i data-lucide="lock" class="w-5 h-5"></i> Privada
+                            </div>
+                            <p class="text-xs text-slate-500">Acesso restrito via código.</p>
+                        </div>
+                    </div>
+                    <button onclick="createRoom()" class="w-full redy-btn-primary py-5 rounded-2xl font-bold text-xl shadow-xl">
+                        Lançar Transmissão
                     </button>
                 </div>
-                <p class="text-[11px] text-slate-600 ml-1">Seu link: <span class="text-slate-400 font-mono">ndrstream.lat/watch/sala</span></p>
             </div>
+        </div>
 
-            <div class="space-y-3">
-                <label class="text-sm font-semibold text-slate-400 ml-1">Quem pode entrar</label>
-                <div class="grid grid-cols-2 gap-4">
-                    <div onclick="setPrivacy('public')" id="priv-public" class="p-4 rounded-2xl redy-card cursor-pointer border-2 border-violet-600/50 bg-violet-600/5 transition-all">
-                        <div class="flex items-center gap-2 text-white font-bold text-sm mb-1">
-                            <i data-lucide="globe" class="w-4 h-4"></i> Pública
-                        </div>
-                        <p class="text-[10px] text-slate-500">Aparece na lista de salas</p>
+        <!-- JOIN PAGE -->
+        <div id="page-join" class="hidden h-full flex items-center justify-center p-12">
+            <div class="w-full max-w-md glass-panel rounded-[3rem] p-12 text-center space-y-8">
+                <h2 class="text-3xl font-bold">Entrar na Live</h2>
+                <div class="space-y-4">
+                    <input id="join-id" type="text" placeholder="Código da sala..." class="w-full redy-input rounded-2xl px-6 py-4 outline-none text-center text-2xl font-mono">
+                    <button onclick="joinRoom()" class="w-full redy-btn-primary py-4 rounded-2xl font-bold text-lg">
+                        Sincronizar Sinal
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- HOST DASHBOARD (FULLSCREEN) -->
+        <div id="page-host" class="hidden h-full flex flex-col p-8">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-4">
+                    <button onclick="goHome()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 transition-colors"><i data-lucide="chevron-left"></i></button>
+                    <h2 class="text-2xl font-bold">Painel do Host</h2>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-violet-600/20 border border-violet-500/30 text-violet-400 text-xs font-bold">
+                        <span class="w-2 h-2 bg-violet-500 rounded-full animate-pulse"></span>
+                        SALA ATIVA
                     </div>
-                    <div onclick="setPrivacy('private')" id="priv-private" class="p-4 rounded-2xl redy-card cursor-pointer border-2 border-transparent transition-all">
-                        <div class="flex items-center gap-2 text-slate-400 font-bold text-sm mb-1">
-                            <i data-lucide="lock" class="w-4 h-4"></i> Privada
+                </div>
+            </div>
+            
+            <div class="flex-1 flex gap-8">
+                <div class="flex-[3] relative video-container rounded-[2rem] overflow-hidden bg-black">
+                    <div id="host-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 space-y-4">
+                        <i data-lucide="monitor" class="w-16 h-16 text-slate-800"></i>
+                        <p class="text-slate-600 font-medium">Aguardando captura de tela...</p>
+                    </div>
+                    <video id="local-video" autoplay playsinline muted class="hidden w-full h-full object-contain"></video>
+                    <div id="live-badge" class="hidden absolute top-6 left-6 px-4 py-1 rounded-full bg-red-600 text-white text-xs font-black uppercase animate-pulse">LIVE</div>
+                </div>
+                
+                <div class="flex-1 space-y-6">
+                    <div class="glass-panel p-6 rounded-3xl space-y-6">
+                        <h3 class="font-bold text-lg mb-4">Controles</h3>
+                        <button id="btn-start" onclick="startCapture()" class="w-full pro-gradient py-4 rounded-2xl font-bold text-white shadow-lg flex items-center justify-center gap-2">
+                            <i data-lucide="play" class="w-5 h-5 fill-current"></i> Iniciar Live
+                        </button>
+                        <button id="btn-stop" onclick="stopCapture()" class="hidden w-full bg-slate-800 py-4 rounded-2xl font-bold text-white flex items-center justify-center gap-2">
+                            <i data-lucide="stop-circle" class="w-5 h-5"></i> Parar Live
+                        </button>
+                        <div class="pt-4 border-t border-white/5 space-y-3">
+                            <label class="text-xs font-bold text-slate-500 uppercase">Link de Acesso</label>
+                            <div class="flex gap-2">
+                                <input id="room-id-display" readonly class="flex-1 bg-black border border-slate-800 rounded-xl px-4 py-3 text-sm font-mono text-violet-400 outline-none">
+                                <button onclick="copyLink()" class="p-3 bg-slate-800 rounded-xl text-white hover:bg-violet-600 transition-all">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
                         </div>
-                        <p class="text-[10px] text-slate-500">Só quem tiver o link</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div id="form-join" class="hidden w-full space-y-6 fade-in">
-            <div class="space-y-3">
-                <label class="text-sm font-semibold text-slate-400 ml-1">Código da sala</label>
-                <div class="flex gap-3">
-                    <input id="join-id" type="text" placeholder="Digite o código..." class="flex-1 redy-input rounded-2xl px-5 py-4 outline-none transition-all">
-                    <button onclick="joinRoom()" class="redy-btn-primary px-6 py-4 rounded-2xl font-bold text-white">Entrar</button>
+        <!-- VIEWER DASHBOARD (FULLSCREEN) -->
+        <div id="page-viewer" class="hidden h-full flex flex-col p-8">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-4">
+                    <button onclick="goHome()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 transition-colors"><i data-lucide="chevron-left"></i></button>
+                    <h2 class="text-2xl font-bold">Assistindo Transmissão</h2>
                 </div>
+            </div>
+            <div class="flex-1 relative video-container rounded-[2rem] overflow-hidden bg-black">
+                <div id="viewer-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 space-y-4">
+                    <div class="w-12 h-12 border-4 border-violet-600 border-t-transparent rounded-full animate-spin"></div>
+                    <p class="text-slate-500 font-medium">Sincronizando sinal de vídeo...</p>
+                </div>
+                <video id="remote-video" autoplay playsinline class="hidden w-full h-full object-contain"></video>
             </div>
         </div>
 
-        <button class="mt-12 w-full py-4 rounded-full border border-[#3b0764] text-slate-400 text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#1a0a2a] transition-all">
-            <i data-lucide="globe" class="w-4 h-4"></i> Ver salas públicas
-        </button>
     </main>
 
-    <!-- DASHBOARD DO HOST -->
-    <div id="page-host" class="hidden fixed inset-0 z-[100] bg-[#050507] p-6 flex flex-col">
-        <header class="flex items-center justify-between mb-8">
-            <button onclick="goHome()" class="p-2 redy-card rounded-xl text-slate-400 hover:text-white transition-colors"><i data-lucide="chevron-left"></i></button>
-            <span class="font-bold text-white">Sua Transmissão</span>
-            <div class="w-10 h-10"></div>
-        </header>
-        <div class="relative aspect-video w-full rounded-[2rem] overflow-hidden border border-slate-800 bg-black shadow-2xl">
-            <div id="host-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 space-y-4">
-                <i data-lucide="monitor" class="w-12 h-12 text-slate-700"></i>
-                <p class="text-slate-500 text-sm">Aguardando sinal de vídeo...</p>
-            </div>
-            <video id="local-video" autoplay playsinline muted class="hidden w-full h-full object-contain"></video>
-            <div id="live-badge" class="hidden absolute top-4 left-4 px-3 py-1 rounded-full bg-violet-600 text-white text-[10px] font-black uppercase animate-pulse">LIVE</div>
-        </div>
-        <div class="mt-8 space-y-6">
-            <div class="flex justify-center">
-                <button id="btn-start" onclick="startCapture()" class="pro-gradient px-10 py-4 rounded-2xl font-bold text-white shadow-lg shadow-violet-600/30 flex items-center gap-2">
-                    <i data-lucide="play" class="w-5 h-5 fill-current"></i> Iniciar Live
-                </button>
-                <button id="btn-stop" onclick="stopCapture()" class="hidden bg-slate-800 px-10 py-4 rounded-2xl font-bold text-white flex items-center gap-2">
-                    <i data-lucide="stop-circle" class="w-5 h-5"></i> Parar Live
-                </button>
-            </div>
-            <div class="redy-card p-6 rounded-3xl space-y-4">
-                <label class="text-xs font-bold text-slate-500 uppercase tracking-widest">Link de Acesso</label>
-                <div class="flex gap-2">
-                    <input id="room-id-display" readonly class="flex-1 bg-black border border-slate-800 rounded-xl px-4 py-3 text-sm font-mono text-violet-400 outline-none">
-                    <button onclick="copyLink()" class="p-3 bg-slate-800 rounded-xl text-white hover:bg-violet-600 transition-all">
-                        <i data-lucide="copy" class="w-4 h-4"></i>
+    <!-- CHECKOUT OVERLAY -->
+    <div id="page-checkout" class="hidden fixed inset-0 z-[200] bg-[#050507] overflow-y-auto p-12">
+        <div class="max-w-5xl mx-auto space-y-12">
+            <header class="flex justify-between items-end">
+                <div class="space-y-4">
+                    <button onclick="closeCheckout()" class="flex items-center gap-2 text-slate-400 hover:text-white transition-colors text-sm font-medium">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i> voltar para o painel
                     </button>
+                    <h1 class="text-5xl font-black tracking-tighter">Planos NDR</h1>
+                    <p class="text-slate-400 text-lg max-w-2xl">
+                        Desbloqueie o potencial máximo da sua transmissão. 4K, 240FPS e Bitrate sem limites.
+                    </p>
                 </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- VIEWER PANEL -->
-    <div id="page-viewer" class="hidden fixed inset-0 z-[100] bg-[#050507] p-6 flex flex-col">
-        <header class="flex items-center justify-between mb-8">
-            <button onclick="goHome()" class="p-2 redy-card rounded-xl text-slate-400 hover:text-white transition-colors"><i data-lucide="chevron-left"></i></button>
-            <span class="font-bold text-white">Assistindo Live</span>
-            <div class="w-10 h-10"></div>
-        </header>
-        <div class="relative aspect-video w-full rounded-[2rem] overflow-hidden border border-slate-800 bg-black shadow-2xl">
-            <div id="viewer-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 space-y-4">
-                <div class="w-12 h-12 border-4 border-violet-600 border-t-transparent rounded-full animate-spin"></div>
-                <p class="text-slate-500 text-sm">Sincronizando sinal...</p>
-            </div>
-            <video id="remote-video" autoplay playsinline class="hidden w-full h-full object-contain"></video>
-        </div>
-    </div>
-
-    <!-- CHECKOUT PIX -->
-    <div id="page-checkout" class="hidden fixed inset-0 z-[200] bg-[#050507] overflow-y-auto">
-        <div class="w-full max-w-md mx-auto p-6 space-y-10 pb-20">
-            <header class="flex flex-col gap-4">
-                <button onclick="closeCheckout()" class="flex items-center gap-2 text-slate-400 hover:text-white transition-colors text-sm font-medium">
-                    <i data-lucide="chevron-left" class="w-4 h-4"></i> voltar para o ndr streamlives
-                </button>
-                <h1 class="text-3xl font-extrabold text-white tracking-tight">planos do ndr</h1>
-                <p class="text-slate-400 text-sm leading-relaxed">
-                    sua tela em 4k, a até 240 fps. <br>
-                    pro, max e ultra soltam o teto da sua transmissão. você paga por pix, e cada pagamento vale o período escolhido e acaba sozinho — sem mensalidade, nada para cancelar.
-                </p>
             </header>
-            <div class="flex p-1 bg-[#1a0a2a] rounded-2xl border border-violet-500/30">
-                <button class="flex-1 py-2 text-xs font-bold rounded-xl bg-violet-600 text-white">mensal</button>
-                <button class="flex-1 py-2 text-xs font-bold rounded-xl text-slate-400 hover:text-white transition-all">3 meses <span class="block text-[9px] opacity-60">até -16%</span></button>
-                <button class="flex-1 py-2 text-xs font-bold rounded-xl text-slate-400 hover:text-white transition-all">anual <span class="block text-[9px] opacity-60">-33%</span></button>
-            </div>
-            <div class="space-y-6">
-                <div class="redy-card rounded-[2rem] p-6 border-l-4 border-l-green-500">
-                    <div class="flex justify-between items-start mb-4">
-                        <div>
-                            <h3 class="text-xl font-bold text-white">ndr pro</h3>
-                            <p class="text-slate-400 text-xs">transmita em 4k a 120 fps, grave o que você mostra, e sem anúncio nenhum.</p>
-                        </div>
-                        <span class="px-2 py-1 rounded-md bg-green-500/20 text-green-500 text-[10px] font-bold uppercase">Básico</span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-2 mb-6">
-                        <div class="bg-black/40 p-2 rounded-xl text-center"><span class="block text-[10px] text-slate-500 uppercase">imagem</span><span class="text-sm font-bold text-white">4k</span></div>
-                        <div class="bg-black/40 p-2 rounded-xl text-center"><span class="block text-[10px] text-slate-500 uppercase">fps</span><span class="text-sm font-bold text-white">120</span></div>
-                        <div class="bg-black/40 p-2 rounded-xl text-center"><span class="block text-[10px] text-slate-500 uppercase">mbps</span><span class="text-sm font-bold text-white">16</span></div>
-                    </div>
-                    <div class="mb-6">
-                        <span class="text-3xl font-black text-white">R$ 4,99</span><span class="text-slate-500 text-sm">/ 30 dias</span>
-                        <p class="text-green-500 text-[11px] font-medium">r$ 0,17 por dia</p>
-                    </div>
-                    <ul class="space-y-2 mb-6 text-xs text-slate-300">
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-green-500"></i> grave o quanto quiser</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-green-500"></i> transmissão boost, para a sala cheia</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-green-500"></i> sem anúncios</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-green-500"></i> 3 telas ao mesmo tempo</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-green-500"></i> 3 salas com link fixo</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-green-500"></i> 800 pontos da loja a cada 30 dias</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-green-500"></i> selo verde no seu nome</li>
+            
+            <div class="grid grid-cols-3 gap-8">
+                <!-- PRO -->
+                <div class="glass-panel rounded-[3rem] p-8 border-l-8 border-l-green-500 flex flex-col">
+                    <h3 class="text-2xl font-bold mb-2">NDR Pro</h3>
+                    <p class="text-slate-400 text-sm mb-6">Ideal para streamers iniciantes.</p>
+                    <div class="text-4xl font-black mb-8">R$ 4,99 <span class="text-sm text-slate-500 font-normal">/ 30 dias</span></div>
+                    <ul class="space-y-4 text-sm text-slate-300 mb-12 flex-1">
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> 4K @ 120 FPS</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Gravação Ilimitada</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Sem Anúncios</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Selo Verde</li>
                     </ul>
-                    <button onclick="copyPix()" class="w-full py-4 rounded-2xl bg-white text-black font-bold text-sm hover:bg-slate-200 transition-all">assinar o pro</button>
+                    <button onclick="copyPix()" class="w-full py-4 rounded-2xl bg-white text-black font-bold hover:bg-slate-200 transition-all">Assinar Pro</button>
                 </div>
-                <div class="redy-card rounded-[2rem] p-6 border-l-4 border-l-yellow-500 relative ring-2 ring-yellow-500/20">
-                    <div class="absolute -top-3 right-6 px-3 py-1 rounded-full bg-yellow-500 text-black text-[10px] font-black uppercase">recomendado</div>
-                    <div class="flex justify-between items-start mb-4">
-                        <div>
-                            <h3 class="text-xl font-bold text-white">ndr max</h3>
-                            <p class="text-slate-400 text-xs">tudo do pro, com até 240 fps, o dobro do bitrate e o dobro dos pontos.</p>
-                        </div>
-                        <span class="px-2 py-1 rounded-md bg-yellow-500/20 text-yellow-500 text-[10px] font-bold uppercase">Popular</span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-2 mb-6">
-                        <div class="bg-black/40 p-2 rounded-xl text-center"><span class="block text-[10px] text-slate-500 uppercase">imagem</span><span class="text-sm font-bold text-white">4k</span></div>
-                        <div class="bg-black/40 p-2 rounded-xl text-center"><span class="block text-[10px] text-slate-500 uppercase">fps</span><span class="text-sm font-bold text-white">240</span></div>
-                        <div class="bg-black/40 p-2 rounded-xl text-center"><span class="block text-[10px] text-slate-500 uppercase">mbps</span><span class="text-sm font-bold text-white">32</span></div>
-                    </div>
-                    <div class="mb-6">
-                        <span class="text-3xl font-black text-white">R$ 9,90</span><span class="text-slate-500 text-sm">/ 30 dias</span>
-                        <p class="text-yellow-500 text-[11px] font-medium">r$ 0,33 por dia</p>
-                        <p class="text-slate-500 text-[10px]">só r$ 4,91 a mais que o pro</p>
-                    </div>
-                    <ul class="space-y-2 mb-6 text-xs text-slate-300">
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-yellow-500"></i> tudo do pro, e mais</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-yellow-500"></i> esconda seu ip da sala</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-yellow-500"></i> 5 telas ao mesmo tempo</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-yellow-500"></i> 5 salas com link fixo</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-yellow-500"></i> 1.600 pontos da loja a cada 30 dias</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-yellow-500"></i> selo dourado no seu nome</li>
+                <!-- MAX -->
+                <div class="glass-panel rounded-[3rem] p-8 border-l-8 border-l-yellow-500 ring-2 ring-yellow-500/30 relative flex flex-col">
+                    <div class="absolute -top-4 right-8 px-4 py-1 rounded-full bg-yellow-500 text-black text-[10px] font-black uppercase">Recomendado</div>
+                    <h3 class="text-2xl font-bold mb-2">NDR Max</h3>
+                    <p class="text-slate-400 text-sm mb-6">O equilíbrio perfeito de performance.</p>
+                    <div class="text-4xl font-black mb-8">R$ 9,90 <span class="text-sm text-slate-500 font-normal">/ 30 dias</span></div>
+                    <ul class="space-y-4 text-sm text-slate-300 mb-12 flex-1">
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-yellow-500"></i> 4K @ 240 FPS</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-yellow-500"></i> IP Oculto</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-yellow-500"></i> 5 Telas Simultâneas</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-yellow-500"></i> Selo Dourado</li>
                     </ul>
-                    <button onclick="copyPix()" class="w-full py-4 rounded-2xl pro-gradient text-white font-bold text-sm shadow-lg shadow-violet-600/20">assinar o max</button>
+                    <button onclick="copyPix()" class="w-full py-4 rounded-2xl pro-gradient text-white font-bold shadow-lg shadow-violet-600/30">Assinar Max</button>
                 </div>
-                <div class="redy-card rounded-[2rem] p-6 border-l-4 border-l-red-600">
-                    <div class="flex justify-between items-start mb-4">
-                        <div>
-                            <h3 class="text-xl font-bold text-white">ndr ultra</h3>
-                            <p class="text-slate-400 text-xs">o topo: tudo do max, bitrate sem teto e quatro vezes os pontos do pro.</p>
-                        </div>
-                        <span class="px-2 py-1 rounded-md bg-red-600/20 text-red-600 text-[10px] font-bold uppercase">Elite</span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-2 mb-6">
-                        <div class="bg-black/40 p-2 rounded-xl text-center"><span class="block text-[10px] text-slate-500 uppercase">imagem</span><span class="text-sm font-bold text-white">4k</span></div>
-                        <div class="bg-black/40 p-2 rounded-xl text-center"><span class="block text-[10px] text-slate-500 uppercase">fps</span><span class="text-sm font-bold text-white">240</span></div>
-                        <div class="bg-black/40 p-2 rounded-xl text-center"><span class="block text-[10px] text-slate-500 uppercase">mbps</span><span class="text-sm font-bold text-white">50</span></div>
-                    </div>
-                    <div class="mb-6">
-                        <span class="text-3xl font-black text-white">R$ 19,90</span><span class="text-slate-500 text-sm">/ 30 dias</span>
-                        <p class="text-red-600 text-[11px] font-medium">r$ 0,66 por dia</p>
-                    </div>
-                    <ul class="space-y-2 mb-6 text-xs text-slate-300">
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-red-600"></i> tudo do max, e mais</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-red-600"></i> 10 telas ao mesmo tempo</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-red-600"></i> 10 salas com link fixo</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-red-600"></i> sala ultra: todos transmitem em 4k</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-red-600"></i> link curto de sala pública: ndrstream.lat/watch/abc</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-red-600"></i> nome animado em vermelho</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-red-600"></i> 3.200 pontos da loja</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-red-600"></i> selo vermelho no seu nome</li>
+                <!-- ULTRA -->
+                <div class="glass-panel rounded-[3rem] p-8 border-l-8 border-l-red-600 flex flex-col">
+                    <h3 class="text-2xl font-bold mb-2">NDR Ultra</h3>
+                    <p class="text-slate-400 text-sm mb-6">Para quem não aceita menos que o topo.</p>
+                    <div class="text-4xl font-black mb-8">R$ 19,90 <span class="text-sm text-slate-500 font-normal">/ 30 dias</span></div>
+                    <ul class="space-y-4 text-sm text-slate-300 mb-12 flex-1">
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-red-600"></i> Bitrate Sem Limites (50Mbps)</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-red-600"></i> 10 Telas Simultâneas</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-red-600"></i> Link Curto Personalizado</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-red-600"></i> Selo Vermelho Animado</li>
                     </ul>
-                    <button onclick="copyPix()" class="w-full py-4 rounded-2xl bg-red-600 text-white font-bold text-sm hover:bg-red-700 transition-all">assinar o ultra</button>
+                    <button onclick="copyPix()" class="w-full py-4 rounded-2xl bg-red-600 text-white font-bold hover:bg-red-700 transition-all">Assinar Ultra</button>
                 </div>
             </div>
-            <button class="w-full py-4 rounded-2xl border border-slate-800 text-slate-400 text-xs font-bold hover:bg-slate-900 transition-all">dar um plano de presente</button>
-            <div class="space-y-8">
-                <h2 class="text-xl font-bold text-white">em todos os planos</h2>
-                <div class="space-y-6">
-                    <div class="space-y-3">
-                        <h4 class="text-violet-400 font-bold text-sm uppercase tracking-wider">a sua imagem</h4>
-                        <p class="text-slate-400 text-xs leading-relaxed">transmita em 4k: a sua tela do jeito que ela é, sem letra borrada e em 2k, que é o tamanho da maioria dos monitores de jogo. até 120 quadros por segundo — o movimento fica liso, igual ao seu jogo. a imagem não vira quadradinho na hora da correria.</p>
-                    </div>
-                    <div class="space-y-3">
-                        <h4 class="text-violet-400 font-bold text-sm uppercase tracking-wider">a sua transmissão</h4>
-                        <p class="text-slate-400 text-xs leading-relaxed">grave o quanto quiser, sem “ndr.lat” no canto — sem assinar, são 15 minutos por vez. transmissão boost: a sala cheia não pesa mais na sua internet, mesmo se ela for fraca.</p>
-                    </div>
-                    <div class="space-y-3">
-                        <h4 class="text-violet-400 font-bold text-sm uppercase tracking-wider">a sua sala</h4>
-                        <p class="text-slate-400 text-xs leading-relaxed">nenhum anúncio, em nenhuma sala. um link de sala que é só seu e nunca muda — mande uma vez e pronto.</p>
-                    </div>
-                    <div class="space-y-3">
-                        <h4 class="text-violet-400 font-bold text-sm uppercase tracking-wider">na sua conta</h4>
-                        <p class="text-slate-400 text-xs leading-relaxed">um selo no seu nome, que todo mundo vê no chat e na lista. parou no meio do filme? continua de onde parou, em qualquer computador. uma moldura na sua foto que só quem assina tem.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="space-y-4">
-                <h2 class="text-xl font-bold text-white">o que você ganha em cada plano</h2>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-[10px] text-left border-collapse">
-                        <thead class="text-slate-500 border-b border-slate-800">
-                            <tr><th class="py-2 font-medium">recurso</th><th class="py-2 font-medium">grátis</th><th class="py-2 font-medium text-violet-400">pro/max/ultra</th></tr>
-                        </thead>
-                        <tbody class="text-slate-400">
-                            <tr class="border-b border-slate-900"><td class="py-3">qualidade</td><td>1080p/60fps</td><td class="text-white">4k/240fps</td></tr>
-                            <tr class="border-b border-slate-900"><td class="py-3">bitrate</td><td>8 mbps</td><td class="text-white">até 50 mbps</td></tr>
-                            <tr class="border-b border-slate-900"><td class="py-3">telas</td><td>2</td><td class="text-white">até 10</td></tr>
-                            <tr class="border-b border-slate-900"><td class="py-3">gravar</td><td>15 min</td><td class="text-white">ilimitado</td></tr>
-                            <tr class="border-b border-slate-900"><td class="py-3">clipe</td><td>30 seg</td><td class="text-white">até 2 min</td></tr>
-                            <tr class="border-b border-slate-900"><td class="py-3">marca d'água</td><td>sim</td><td class="text-white">não</td></tr>
-                            <tr class="border-b border-slate-900"><td class="py-3">anúncios</td><td>sim</td><td class="text-white">nenhum</td></tr>
-                            <tr class="border-b border-slate-900"><td class="py-3">boost</td><td>não</td><td class="text-white">sim</td></tr>
-                            <tr class="border-b border-slate-900"><td class="py-3">ver quem trava</td><td>não</td><td class="text-white">sim</td></tr>
-                            <tr class="border-b border-slate-900"><td class="py-3">ip oculto</td><td>não</td><td class="text-white">sim (max/ultra)</td></tr>
-                            <tr class="border-b border-slate-900"><td class="py-3">link fixo</td><td>não</td><td class="text-white">até 10 salas</td></tr>
-                            <tr class="border-b border-slate-900"><td class="py-3">cargo discord</td><td>não</td><td class="text-white">sim</td></tr>
-                            <tr class="border-b border-slate-900"><td class="py-3">pontos loja</td><td>não</td><td class="text-white">até 3.200</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            <div class="p-4 rounded-2xl bg-violet-600/10 border border-violet-500/20 text-[10px] text-slate-500 leading-relaxed">
-                pagamento por pix, avulso: cada pagamento vale 30 dias, 3 meses ou 1 ano e acaba sozinho — não é mensalidade automática. quem sobe de plano não perde dias: os do plano de baixo ficam guardados e voltam quando o de cima acaba. os planos soltam os limites da sua transmissão, não melhoram a sua internet.
-            </div>
-            <button class="w-full py-4 text-slate-400 text-xs font-bold hover:text-white transition-all">tem um código de presente?</button>
         </div>
-    </div>
+    </main>
 
     <script>
         let currentRoomID = '';
@@ -363,26 +306,20 @@
         let isPro = false;
         let activeCalls = [];
         let currentUser = null;
+
         lucide.createIcons();
 
-        function switchTab(tab) {
-            const createTab = document.getElementById('tab-create');
-            const joinTab = document.getElementById('tab-join');
-            const createForm = document.getElementById('form-create');
-            const joinForm = document.getElementById('form-join');
-            if(tab === 'create') {
-                createTab.classList.add('active-tab');
-                joinTab.classList.remove('active-tab');
-                joinTab.classList.add('text-slate-500');
-                createForm.classList.remove('hidden');
-                joinForm.classList.add('hidden');
-            } else {
-                joinTab.classList.add('active-tab');
-                createTab.classList.remove('active-tab');
-                createTab.classList.add('text-slate-500');
-                joinForm.classList.remove('hidden');
-                createForm.classList.add('hidden');
-            }
+        function showPage(pageId) {
+            const pages = ['home', 'create', 'join', 'host', 'viewer'];
+            pages.forEach(p => {
+                document.getElementById(`page-${p}`).classList.add('hidden');
+                const nav = document.getElementById(`nav-${p}`);
+                if(nav) nav.classList.remove('active');
+            });
+            
+            document.getElementById(`page-${pageId}`).classList.remove('hidden');
+            const activeNav = document.getElementById(`nav-${pageId}`);
+            if(activeNav) activeNav.classList.add('active');
         }
 
         function setPrivacy(type) {
@@ -406,7 +343,7 @@
             if(!name) return alert("Dê um nome para a sala!");
             currentRoomID = Math.random().toString(36).substring(2, 9);
             document.getElementById('room-id-display').value = currentRoomID;
-            document.getElementById('page-host').classList.remove('hidden');
+            showPage('host');
             peer = new Peer(currentRoomID);
             peer.on('call', call => {
                 call.answer(localStream || null);
@@ -418,7 +355,7 @@
         function joinRoom() {
             const id = document.getElementById('join-id').value;
             if(!id) return alert("Digite o código da sala!");
-            document.getElementById('page-viewer').classList.remove('hidden');
+            showPage('viewer');
             peer = new Peer();
             peer.on('open', () => {
                 const call = peer.call(id, null);
@@ -475,13 +412,12 @@
             navigator.clipboard.writeText('COLOQUE_AQUI_SUA_CHAVE_PIX');
             alert("Pix copiado!");
         }
-        function goHome() { location.reload(); }
+        function goHome() { showPage('home'); }
 
         async function loginWithDiscord() {
-            const clientId = 'SEU_CLIENT_ID_AQUI'; // Substitua pelo Client ID do seu App no Discord Developer Portal
+            const clientId = 'SEU_CLIENT_ID_AQUI'; 
             const redirectUri = window.location.origin; 
             const scope = 'identify';
-            // Usando response_type=token para simplificar em apps puramente front-end (Implicit Grant)
             const authUrl = `https://discord.com/api/oauth2/authorize?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=token&scope=${scope}`;
             window.location.href = authUrl;
         }
@@ -490,41 +426,41 @@
             const hash = window.location.hash.substring(1);
             const params = new URLSearchParams(hash);
             const token = params.get('access_token');
-            
             if (token) {
                 try {
                     const response = await fetch('https://discord.com/api/users/@me', {
                         headers: { Authorization: `Bearer ${token}` }
                     });
-                    if (!response.ok) throw new Error('Falha na resposta do Discord');
                     const data = await response.json();
-                    
                     currentUser = {
                         username: data.username,
                         avatar: data.avatar ? `https://cdn.discordapp.com/avatars/${data.id}/${data.avatar}.png` : `https://cdn.discordapp.com/embed/avatars/0.png`,
                         id: data.id
                     };
-                    
                     localStorage.setItem('ndr_user', JSON.stringify(currentUser));
                     window.location.hash = ''; 
                     updateLoginUI();
-                } catch (e) {
-                    console.error("Erro ao buscar dados do Discord:", e);
-                }
+                } catch (e) { console.error(e); }
             }
         }
-        function updateLoginUI() {
-            const btn = document.getElementById('btn-login');
-            if (!btn) return;
 
+        function updateLoginUI() {
             const savedUser = localStorage.getItem('ndr_user');
+            const nameEl = document.getElementById('user-name');
+            const avatarEl = document.getElementById('user-avatar');
+            const btnSide = document.getElementById('btn-login-side');
+
             if (savedUser) {
                 currentUser = JSON.parse(savedUser);
-                btn.className = 'px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-bold flex items-center gap-2 border border-slate-700';
-                btn.innerHTML = `<img src="${currentUser.avatar}" class="w-3 h-3 rounded-full"> ${currentUser.username}`;
+                nameEl.innerText = currentUser.username;
+                avatarEl.innerHTML = `<img src="${currentUser.avatar}" class="w-full h-full object-cover">`;
+                btnSide.innerHTML = `<i data-lucide="log-out" class="w-4 h-4"></i>`;
+                btnSide.onclick = () => { localStorage.removeItem('ndr_user'); location.reload(); };
             } else {
-                btn.className = 'px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center gap-2 hover:bg-indigo-500 transition-all';
-                btn.innerHTML = '<i data-lucide="message-square" class="w-3 h-3"></i> Login Discord';
+                nameEl.innerText = "Convidado";
+                avatarEl.innerHTML = "";
+                btnSide.innerHTML = `<i data-lucide="log-in" class="w-4 h-4"></i>`;
+                btnSide.onclick = loginWithDiscord;
             }
             lucide.createIcons();
         }
@@ -534,7 +470,7 @@
             updateLoginUI();
             const hash = window.location.hash.substring(1);
             if(hash && !hash.includes('access_token')) {
-                document.getElementById('page-viewer').classList.remove('hidden');
+                showPage('viewer');
                 peer = new Peer();
                 peer.on('open', () => {
                     const call = peer.call(hash, null);
