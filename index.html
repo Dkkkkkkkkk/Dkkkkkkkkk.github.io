@@ -9,98 +9,59 @@
     <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { 
-            font-family: 'Plus Jakarta Sans', sans-serif; 
-            background-color: #050507;
-        }
-        .neon-border {
-            box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
-            border: 1px solid rgba(139, 92, 246, 0.5);
-        }
-        .neon-text {
-            text-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
-        }
-        .video-bg {
-            background: radial-gradient(circle at center, #0f0f15 0%, #050507 100%);
-        }
-        .pro-badge {
-            background: linear-gradient(45deg, #8b5cf6, #d946ef);
-        }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #050507; }
-        ::-webkit-scrollbar-thumb { background: #1f1f2e; border-radius: 10px; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #050507; color: #cbd5e1; }
+        .neon-border { border: 1px solid rgba(139, 92, 246, 0.5); box-shadow: 0 0 15px rgba(139, 92, 246, 0.2); }
+        .video-bg { background: radial-gradient(circle at center, #0f0f15 0%, #050507 100%); }
+        .pro-gradient { background: linear-gradient(45deg, #8b5cf6, #d946ef); }
+        .hidden { display: none; }
     </style>
 </head>
-<body class="text-slate-300 min-h-screen overflow-x-hidden">
+<body class="min-h-screen overflow-x-hidden">
 
-    <!-- LANDING PAGE -->
-    <div id="landing-page" class="min-h-screen flex flex-col items-center justify-center p-6 relative">
-        <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
-            <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-violet-900/20 blur-[120px] rounded-full"></div>
-            <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-fuchsia-900/20 blur-[120px] rounded-full"></div>
-        </div>
-
-        <div class="max-w-5xl w-full text-center space-y-16">
-            <div class="space-y-6">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-400 text-xs font-bold uppercase tracking-widest">
-                    <i data-lucide="zap" class="w-3 h-3"></i>
-                    <span>Next-Gen WebRTC Engine</span>
+    <!-- TELA DE LOGIN -->
+    <div id="page-login" class="min-h-screen flex items-center justify-center p-6">
+        <div class="w-full max-w-md bg-[#0a0a0f] border border-slate-800 p-8 rounded-[2.5rem] shadow-2xl">
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 pro-gradient rounded-2xl mx-auto mb-4 flex items-center justify-center shadow-lg shadow-violet-500/30">
+                    <i data-lucide="monitor" class="text-white w-8 h-8"></i>
                 </div>
-                <h1 class="text-6xl md:text-8xl font-extrabold tracking-tighter text-white leading-none">
-                    Stream <span class="text-transparent bg-clip-text bg-gradient-to-br from-violet-400 to-fuchsia-500">Absolute</span>
-                </h1>
-                <p class="text-slate-500 text-lg md:text-xl max-w-2xl mx-auto font-light">
-                    A infraestrutura definitiva para compartilhamento de tela. 
-                    Latência zero, qualidade cristalina e controle total.
-                </p>
+                <h2 class="text-3xl font-bold text-white">Bem-vindo</h2>
+                <p class="text-slate-500">Acesse sua conta StreamShare PRO</p>
             </div>
-
-            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <button onclick="initHost()" class="group relative p-10 rounded-[2rem] bg-violet-600 hover:bg-violet-500 transition-all duration-500 text-left overflow-hidden shadow-2xl shadow-violet-600/20">
-                    <div class="relative z-10 space-y-4">
-                        <div class="p-4 rounded-2xl bg-white/10 w-fit text-white">
-                            <i data-lucide="monitor" class="w-8 h-8"></i>
-                        </div>
-                        <h3 class="text-3xl font-bold text-white">Transmitir</h3>
-                        <p class="text-violet-100/70 text-lg">Inicie sua live e gere um código de acesso instantâneo.</p>
-                    </div>
-                    <i data-lucide="monitor" class="absolute -right-8 -bottom-8 w-64 h-64 opacity-10 group-hover:rotate-12 transition-transform duration-700"></i>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div class="relative">
+                    <i data-lucide="user" class="absolute left-4 top-3.5 text-slate-500 w-5 h-5"></i>
+                    <input type="text" placeholder="Usuário" class="w-full bg-black border border-slate-800 rounded-2xl py-3 pl-12 pr-4 text-white focus:ring-2 focus:ring-violet-500 outline-none transition-all" required>
+                </div>
+                <div class="relative">
+                    <i data-lucide="lock" class="absolute left-4 top-3.5 text-slate-500 w-5 h-5"></i>
+                    <input type="password" placeholder="Senha" class="w-full bg-black border border-slate-800 rounded-2xl py-3 pl-12 pr-4 text-white focus:ring-2 focus:ring-violet-500 outline-none transition-all" required>
+                </div>
+                <button class="w-full pro-gradient hover:opacity-90 text-white font-bold py-4 rounded-2xl transition-all transform hover:scale-[1.02] shadow-lg shadow-violet-600/20">
+                    Entrar no Sistema
                 </button>
-
-                <div class="p-10 rounded-[2rem] bg-[#0f0f15] border border-slate-800 hover:border-violet-500/50 transition-all duration-500 text-left">
-                    <div class="space-y-6">
-                        <div class="p-4 rounded-2xl bg-slate-800 w-fit text-slate-400">
-                            <i data-lucide="users" class="w-8 h-8"></i>
-                        </div>
-                        <h3 class="text-3xl font-bold text-white">Assistir</h3>
-                        <form onsubmit="initViewer(event)" class="flex gap-3">
-                            <input id="join-room-id" type="text" placeholder="Código da Sala" class="flex-1 bg-black border border-slate-800 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-violet-500 text-white transition-all" required>
-                            <button type="submit" class="px-8 py-4 bg-slate-800 hover:bg-violet-600 rounded-2xl font-bold transition-all text-white">Entrar</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
+            </form>
         </div>
     </div>
 
-    <!-- HOST PANEL -->
-    <div id="host-panel" class="hidden min-h-screen flex flex-col">
+    <!-- DASHBOARD PRINCIPAL -->
+    <div id="page-dashboard" class="hidden min-h-screen flex flex-col">
         <header class="h-20 border-b border-slate-900 flex items-center justify-between px-8 bg-[#08080a]">
             <div class="flex items-center gap-4">
-                <div class="w-10 h-10 pro-badge rounded-xl flex items-center justify-center text-white font-black shadow-lg shadow-violet-500/40">S</div>
-                <span class="font-bold text-white tracking-tight text-lg">Control Center <span class="text-violet-500 ml-2 text-xs uppercase font-black tracking-widest">Host</span></span>
+                <div class="w-10 h-10 pro-gradient rounded-xl flex items-center justify-center text-white font-black">S</div>
+                <span class="font-bold text-white tracking-tight">Olá, <span id="user-display" class="text-violet-400">Usuário</span></span>
             </div>
             <div class="flex items-center gap-6">
                 <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 border border-slate-800 text-slate-400 text-xs font-medium">
                     <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
                     <span id="viewer-count">0 Espectadores</span>
                 </div>
-                <button onclick="goLanding()" class="text-sm text-slate-500 hover:text-white transition-colors font-medium">Encerrar Sessão</button>
+                <button onclick="logout()" class="text-sm text-slate-500 hover:text-white transition-colors">Sair</button>
             </div>
         </header>
 
-        <main class="flex-1 p-8 grid lg:grid-cols-4 gap-8">
+        <main class="p-8 max-w-7xl mx-auto grid lg:grid-cols-4 gap-8 w-full">
+            <!-- Área de Transmissão -->
             <div class="lg:col-span-3 space-y-6">
                 <div class="relative aspect-video video-bg rounded-[2.5rem] overflow-hidden border border-slate-800 shadow-2xl group">
                     <div id="host-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 space-y-6">
@@ -109,7 +70,7 @@
                         </div>
                         <div class="space-y-2">
                             <h2 class="text-2xl font-bold text-white">Sinal aguardando</h2>
-                            <p class="text-slate-500 max-w-sm">Selecione a fonte de captura para iniciar a transmissão em tempo real.</p>
+                            <p class="text-slate-500 max-w-sm">Selecione a fonte de captura para iniciar a transmissão.</p>
                         </div>
                     </div>
                     <video id="local-video" autoplay playsinline muted class="hidden w-full h-full object-contain"></video>
@@ -118,7 +79,7 @@
                     </div>
                 </div>
                 <div class="flex items-center justify-center">
-                    <button id="btn-start" onclick="startCapture()" class="flex items-center gap-3 px-10 py-5 bg-violet-600 hover:bg-violet-500 text-white rounded-2xl font-bold transition-all transform hover:scale-105 shadow-xl shadow-violet-600/30">
+                    <button id="btn-start" onclick="startCapture()" class="flex items-center gap-3 px-10 py-5 pro-gradient text-white rounded-2xl font-bold transition-all transform hover:scale-105 shadow-xl shadow-violet-600/30">
                         <i data-lucide="play" class="w-6 h-6 fill-current"></i> Iniciar Transmissão
                     </button>
                     <button id="btn-stop" onclick="stopCapture()" class="hidden flex items-center gap-3 px-10 py-5 bg-slate-800 hover:bg-red-600 text-white rounded-2xl font-bold transition-all transform hover:scale-105">
@@ -127,6 +88,7 @@
                 </div>
             </div>
 
+            <!-- Sidebar de Planos e Acesso -->
             <div class="space-y-8">
                 <div class="p-8 rounded-[2rem] bg-[#0a0a0f] border border-slate-900 space-y-8">
                     <div class="space-y-4">
@@ -146,7 +108,7 @@
                                 <span class="text-slate-300 font-medium">Free (720p)</span>
                                 <i data-lucide="check-circle-2" class="w-4 h-4 text-violet-500"></i>
                             </div>
-                            <div id="plan-pro" onclick="togglePro()" class="flex items-center justify-between p-4 rounded-2xl bg-black border border-slate-800 text-sm cursor-pointer hover:border-fuchsia-500 transition-all group">
+                            <div id="plan-pro" onclick="openCheckout()" class="flex items-center justify-between p-4 rounded-2xl bg-black border border-slate-800 text-sm cursor-pointer hover:border-fuchsia-500 transition-all group">
                                 <span class="text-slate-500 group-hover:text-white font-medium">Pro (1080p)</span>
                                 <div class="px-2 py-1 rounded-md bg-slate-800 text-[10px] font-bold text-slate-500 group-hover:bg-fuchsia-600 group-hover:text-white transition-all">UPGRADE</div>
                             </div>
@@ -163,12 +125,36 @@
         </main>
     </div>
 
-    <!-- VIEWER PANEL -->
-    <div id="viewer-panel" class="hidden min-h-screen flex flex-col">
+    <!-- TELA DE CHECKOUT (PIX) -->
+    <div id="page-checkout" class="hidden min-h-screen flex items-center justify-center p-6">
+        <div class="w-full max-w-lg bg-[#0a0a0f] border border-slate-800 p-8 rounded-[2.5rem] text-center">
+            <h2 class="text-3xl font-bold text-white mb-2">Upgrade para 1080p</h2>
+            <p class="text-slate-500 mb-8">Libere a resolução Ultra HD e 60 FPS agora.</p>
+            
+            <div class="bg-white p-4 rounded-3xl inline-block mb-6">
+                <img id="pix-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=pix_payload_fake_123" alt="QR Code Pix" class="w-48 h-48" />
+            </div>
+            
+            <div class="text-2xl font-bold text-white mb-6">Valor: R$ 29,90</div>
+            
+            <div class="relative group">
+                <input id="pix-code" readonly value="00020101021126580014br.gov.bcb.pix0136chave-pix-exemplo-123456789" class="w-full bg-black border border-slate-800 rounded-2xl p-4 pr-12 text-xs text-slate-400 font-mono outline-none" />
+                <button onclick="copyPix()" class="absolute right-2 top-2 p-2 pro-gradient rounded-xl text-white transition-all">
+                    <i data-lucide="copy" id="pix-copy-icon" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <p class="text-slate-600 text-xs mt-4">O acesso Pro é liberado automaticamente após a confirmação do pagamento.</p>
+            <button onclick="closeCheckout()" class="mt-8 text-slate-500 hover:text-white text-sm font-medium transition-colors">Voltar ao Painel</button>
+        </div>
+    </div>
+
+    <!-- VIEWER PANEL (SÓ APARECE SE TIVER ID NA URL OU FOR ACESSADO) -->
+    <div id="page-viewer" class="hidden min-h-screen flex flex-col">
         <header class="h-20 border-b border-slate-900 flex items-center justify-between px-8 bg-[#08080a]">
             <div class="flex items-center gap-4">
                 <div class="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center text-white font-black">S</div>
-                <span class="font-bold text-white tracking-tight text-lg">Assistindo <span id="viewer-room-id" class="text-violet-500 ml-2 font-mono"></span></span>
+                <span class="font-bold text-white tracking-tight">Assistindo <span id="viewer-room-id" class="text-violet-500 ml-2 font-mono"></span></span>
             </div>
             <button onclick="goLanding()" class="px-6 py-2 text-sm font-bold bg-slate-900 hover:bg-slate-800 rounded-xl transition-all text-slate-400 hover:text-white">Sair</button>
         </header>
@@ -185,16 +171,11 @@
                 </div>
                 <video id="remote-video" autoplay playsinline class="hidden w-full h-full object-contain"></video>
             </div>
-            <div class="mt-8 flex items-center gap-4">
-                <div class="flex items-center gap-3 px-6 py-3 rounded-full bg-slate-900 border border-slate-800 text-slate-400 text-sm font-medium">
-                    <i data-lucide="users" class="w-4 h-4"></i>
-                    <span>Conectado via PeerJS P2P</span>
-                </div>
-            </div>
         </main>
     </div>
 
     <script>
+        // ESTADO GLOBAL
         let currentRoomID = '';
         let localStream = null;
         let peer = null;
@@ -203,103 +184,64 @@
 
         lucide.createIcons();
 
-        function goLanding() {
-            document.getElementById('landing-page').classList.remove('hidden');
-            document.getElementById('host-panel').classList.add('hidden');
-            document.getElementById('viewer-panel').classList.add('hidden');
-            stopCapture();
-            if (peer) peer.destroy();
+        // NAVEGAÇÃO
+        function handleLogin(e) {
+            e.preventDefault();
+            document.getElementById('page-login').classList.add('hidden');
+            document.getElementById('page-dashboard').classList.remove('hidden');
+            initHost();
         }
 
-        function togglePro() {
-            isPro = !isPro;
-            const proDiv = document.getElementById('plan-pro');
-            const freeDiv = document.getElementById('plan-free');
-            
-            if(isPro) {
-                proDiv.classList.replace('bg-black', 'bg-slate-900');
-                proDiv.classList.replace('border-slate-800', 'border-violet-500/50');
-                proDiv.querySelector('div').innerText = 'ATIVO';
-                proDiv.querySelector('div').classList.replace('bg-slate-800', 'bg-violet-600');
-                freeDiv.classList.replace('bg-slate-900', 'bg-black');
-                freeDiv.classList.replace('border-violet-500/50', 'border-slate-800');
-                freeDiv.querySelector('i').classList.add('hidden');
-            } else {
-                proDiv.classList.replace('bg-slate-900', 'bg-black');
-                proDiv.classList.replace('border-violet-500/50', 'border-slate-800');
-                proDiv.querySelector('div').innerText = 'UPGRADE';
-                proDiv.querySelector('div').classList.replace('bg-violet-600', 'bg-slate-800');
-                freeDiv.classList.replace('bg-black', 'bg-slate-900');
-                freeDiv.classList.replace('border-slate-800', 'border-violet-500/50');
-                freeDiv.querySelector('i').classList.remove('hidden');
-            }
+        function logout() {
+            location.reload();
         }
 
+        function openCheckout() {
+            document.getElementById('page-dashboard').classList.add('hidden');
+            document.getElementById('page-checkout').classList.remove('hidden');
+        }
+
+        function closeCheckout() {
+            document.getElementById('page-checkout').classList.add('hidden');
+            document.getElementById('page-dashboard').classList.remove('hidden');
+        }
+
+        // LÓGICA DE PAGAMENTO (SIMULADA)
+        function copyPix() {
+            const code = document.getElementById('pix-code').value;
+            navigator.clipboard.writeText(code);
+            const icon = document.getElementById('pix-copy-icon');
+            icon.setAttribute('data-lucide', 'check-circle');
+            lucide.createIcons();
+            setTimeout(() => {
+                icon.setAttribute('data-lucide', 'copy');
+                lucide.createIcons();
+            }, 2000);
+        }
+
+        // LÓGICA DE TRANSMISSÃO (WebRTC)
         function initHost() {
             currentRoomID = Math.random().toString(36).substring(2, 9);
             document.getElementById('room-id-display').innerText = `room/${currentRoomID}`;
-            document.getElementById('landing-page').classList.add('hidden');
-            document.getElementById('host-panel').classList.remove('hidden');
             
             peer = new Peer(currentRoomID);
-            
             peer.on('call', call => {
-                // Se o host já tem stream, envia. Se não, envia null e o viewer espera.
                 call.answer(localStream || null);
                 activeCalls.push(call);
-                
-                // Se o stream for iniciado depois, precisamos atualizar a chamada
-                if (localStream) {
-                    call.replaceTrack(localStream.getVideoTracks()[0]);
-                }
+                if (localStream) call.replaceTrack(localStream.getVideoTracks()[0]);
             });
 
             setInterval(() => {
-                if(!document.getElementById('host-panel').classList.contains('hidden')) {
+                if(!document.getElementById('page-dashboard').classList.contains('hidden')) {
                     document.getElementById('viewer-count').innerText = `${Math.floor(Math.random() * 3) + 1} Espectadores`;
                 }
             }, 5000);
         }
 
-        function initViewer(e) {
-            e.preventDefault();
-            const id = document.getElementById('join-room-id').value;
-            if (!id) return;
-            currentRoomID = id;
-            document.getElementById('viewer-room-id').innerText = id;
-            document.getElementById('landing-page').classList.add('hidden');
-            document.getElementById('viewer-panel').classList.remove('hidden');
-
-            peer = new Peer();
-            peer.on('open', () => {
-                const call = peer.call(currentRoomID, null);
-                
-                call.on('stream', remoteStream => {
-                    const videoEl = document.getElementById('remote-video');
-                    videoEl.srcObject = remoteStream;
-                    videoEl.classList.remove('hidden');
-                    document.getElementById('viewer-placeholder').classList.add('hidden');
-                });
-
-                call.on('error', err => {
-                    console.error("Erro na conexão:", err);
-                });
-            });
-        }
-
         async function startCapture() {
             try {
-                // Restrição de Resolução: 1080p para PRO, 720p para FREE
                 const constraints = {
-                    video: isPro ? { 
-                        width: { ideal: 1920 }, 
-                        height: { ideal: 1080 }, 
-                        frameRate: { ideal: 60 } 
-                    } : { 
-                        width: { max: 1280 }, 
-                        height: { max: 720 }, 
-                        frameRate: { ideal: 30 } 
-                    },
+                    video: isPro ? { width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: 60 } : { width: { max: 1280 }, height: { max: 720 }, frameRate: 30 },
                     audio: true
                 };
 
@@ -308,14 +250,12 @@
                 
                 const videoEl = document.getElementById('local-video');
                 videoEl.srcObject = stream;
-                
                 videoEl.classList.remove('hidden');
                 document.getElementById('host-placeholder').classList.add('hidden');
                 document.getElementById('live-badge').classList.remove('hidden');
                 document.getElementById('btn-start').classList.add('hidden');
                 document.getElementById('btn-stop').classList.remove('hidden');
 
-                // RESOLVE O LOOP: Atualiza todos os viewers conectados com o novo stream
                 activeCalls.forEach(call => {
                     if (call.peerConnection) {
                         const sender = call.peerConnection.getSenders().find(s => s.track.kind === 'video');
@@ -325,8 +265,7 @@
 
                 stream.getVideoTracks()[0].onended = () => stopCapture();
             } catch (err) {
-                console.error("Erro:", err);
-                alert("Permissão de captura negada ou erro no navegador.");
+                alert("Erro: Você precisa hospedar este site em HTTPS para capturar a tela.");
             }
         }
 
@@ -335,10 +274,7 @@
                 localStream.getTracks().forEach(track => track.stop());
                 localStream = null;
             }
-            
-            const videoEl = document.getElementById('local-video');
-            videoEl.srcObject = null;
-            videoEl.classList.add('hidden');
+            document.getElementById('local-video').classList.add('hidden');
             document.getElementById('host-placeholder').classList.remove('hidden');
             document.getElementById('live-badge').classList.add('hidden');
             document.getElementById('btn-start').classList.remove('hidden');
@@ -346,7 +282,7 @@
         }
 
         function copyLink() {
-            const url = `${window.location.origin}/room/${currentRoomID}`;
+            const url = `${window.location.origin}/#${currentRoomID}`;
             navigator.clipboard.writeText(url);
             const icon = document.getElementById('copy-icon');
             icon.setAttribute('data-lucide', 'check-circle');
@@ -355,6 +291,33 @@
                 icon.setAttribute('data-lucide', 'copy');
                 lucide.createIcons();
             }, 2000);
+        }
+
+        // LÓGICA DO VIEWER (Sincronização via URL)
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                document.getElementById('page-login').classList.add('hidden');
+                document.getElementById('page-dashboard').classList.add('hidden');
+                document.getElementById('page-viewer').classList.remove('hidden');
+                document.getElementById('viewer-room-id').innerText = hash;
+                
+                peer = new Peer();
+                peer.on('open', () => {
+                    const call = peer.call(hash, null);
+                    call.on('stream', remoteStream => {
+                        const videoEl = document.getElementById('remote-video');
+                        videoEl.srcObject = remoteStream;
+                        videoEl.classList.remove('hidden');
+                        document.getElementById('viewer-placeholder').classList.add('hidden');
+                    });
+                });
+            }
+        });
+
+        function goLanding() {
+            window.location.hash = '';
+            location.reload();
         }
     </script>
 </body>
