@@ -3,148 +3,161 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StreamShare | Transmissão em Tempo Real</title>
+    <title>StreamShare PRO | Ultra Low Latency</title>
     <script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; }
-        .glass { background: rgba(15, 17, 21, 0.7); backdrop-filter: blur(12px); }
-        .video-container { background: radial-gradient(circle, #1a1d23 0%, #000 100%); }
-        .animate-pulse-slow { animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
-        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #050507;
+        }
+        .neon-border {
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+            border: 1px solid rgba(139, 92, 246, 0.5);
+        }
+        .neon-text {
+            text-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
+        }
+        .video-bg {
+            background: radial-gradient(circle at center, #0f0f15 0%, #050507 100%);
+        }
+        .pro-badge {
+            background: linear-gradient(45deg, #8b5cf6, #d946ef);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050507; }
+        ::-webkit-scrollbar-thumb { background: #1f1f2e; border-radius: 10px; }
     </style>
 </head>
-<body class="bg-[#0B0D11] text-slate-200 min-h-screen overflow-x-hidden">
+<body class="text-slate-300 min-h-screen overflow-x-hidden">
 
     <!-- LANDING PAGE -->
-    <div id="landing-page" class="min-h-screen flex flex-col items-center justify-center p-6">
-        <div class="max-w-4xl w-full text-center space-y-12">
-            <div class="space-y-4">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-medium mb-4">
+    <div id="landing-page" class="min-h-screen flex flex-col items-center justify-center p-6 relative">
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+            <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-violet-900/20 blur-[120px] rounded-full"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-fuchsia-900/20 blur-[120px] rounded-full"></div>
+        </div>
+
+        <div class="max-w-5xl w-full text-center space-y-16">
+            <div class="space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-400 text-xs font-bold uppercase tracking-widest">
                     <i data-lucide="zap" class="w-3 h-3"></i>
-                    <span>Baixa Latência via WebRTC P2P</span>
+                    <span>Next-Gen WebRTC Engine</span>
                 </div>
-                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-white leading-tight">
-                    Transmissão de Tela <br />
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">
-                        em Tempo Real
-                    </span>
+                <h1 class="text-6xl md:text-8xl font-extrabold tracking-tighter text-white leading-none">
+                    Stream <span class="text-transparent bg-clip-text bg-gradient-to-br from-violet-400 to-fuchsia-500">Absolute</span>
                 </h1>
-                <p class="text-slate-400 text-lg max-w-2xl mx-auto">
-                    Compartilhe sua tela com alta fidelidade e 60 FPS. Sem instalações, 
-                    direto no navegador, com criptografia de ponta a ponta.
+                <p class="text-slate-500 text-lg md:text-xl max-w-2xl mx-auto font-light">
+                    A infraestrutura definitiva para compartilhamento de tela. 
+                    Latência zero, qualidade cristalina e controle total.
                 </p>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-                <button onclick="initHost()" class="group relative p-8 rounded-3xl bg-indigo-600 hover:bg-indigo-500 transition-all duration-300 text-left overflow-hidden shadow-2xl shadow-indigo-500/20">
-                    <div class="relative z-10 space-y-3">
-                        <div class="p-3 rounded-2xl bg-white/10 w-fit text-white">
-                            <i data-lucide="monitor" class="w-7 h-7"></i>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <button onclick="initHost()" class="group relative p-10 rounded-[2rem] bg-violet-600 hover:bg-violet-500 transition-all duration-500 text-left overflow-hidden shadow-2xl shadow-violet-600/20">
+                    <div class="relative z-10 space-y-4">
+                        <div class="p-4 rounded-2xl bg-white/10 w-fit text-white">
+                            <i data-lucide="monitor" class="w-8 h-8"></i>
                         </div>
-                        <h3 class="text-2xl font-bold text-white">Transmitir Agora</h3>
-                        <p class="text-indigo-100/80">Crie uma sala e convide pessoas para assistir sua tela.</p>
+                        <h3 class="text-3xl font-bold text-white">Transmitir</h3>
+                        <p class="text-violet-100/70 text-lg">Inicie sua live e gere um código de acesso instantâneo.</p>
                     </div>
-                    <i data-lucide="monitor" class="absolute -right-4 -bottom-4 w-40 h-40 opacity-10 group-hover:scale-110 transition-transform duration-500"></i>
+                    <i data-lucide="monitor" class="absolute -right-8 -bottom-8 w-64 h-64 opacity-10 group-hover:rotate-12 transition-transform duration-700"></i>
                 </button>
 
-                <div class="p-8 rounded-3xl bg-slate-800/50 border border-slate-700 hover:border-slate-600 transition-all duration-300 text-left">
-                    <div class="space-y-3">
-                        <div class="p-3 rounded-2xl bg-slate-700 w-fit text-slate-300">
-                            <i data-lucide="users" class="w-7 h-7"></i>
+                <div class="p-10 rounded-[2rem] bg-[#0f0f15] border border-slate-800 hover:border-violet-500/50 transition-all duration-500 text-left">
+                    <div class="space-y-6">
+                        <div class="p-4 rounded-2xl bg-slate-800 w-fit text-slate-400">
+                            <i data-lucide="users" class="w-8 h-8"></i>
                         </div>
-                        <h3 class="text-2xl font-bold text-white">Assistir Transmissão</h3>
-                        <form onsubmit="initViewer(event)" class="mt-4 flex gap-2">
-                            <input id="join-room-id" type="text" placeholder="ID da Sala" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white" required>
-                            <button type="submit" class="px-6 py-2 bg-slate-700 hover:bg-slate-600 rounded-xl font-medium transition-colors text-white">Entrar</button>
+                        <h3 class="text-3xl font-bold text-white">Assistir</h3>
+                        <form onsubmit="initViewer(event)" class="flex gap-3">
+                            <input id="join-room-id" type="text" placeholder="Código da Sala" class="flex-1 bg-black border border-slate-800 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-violet-500 text-white transition-all" required>
+                            <button type="submit" class="px-8 py-4 bg-slate-800 hover:bg-violet-600 rounded-2xl font-bold transition-all text-white">Entrar</button>
                         </form>
                     </div>
                 </div>
-            </div>
-
-            <div class="flex items-center justify-center gap-8 text-slate-500 text-sm">
-                <div class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4"></i><span>Criptografado</span></div>
-                <div class="flex items-center gap-2"><i data-lucide="zap" class="w-4 h-4"></i><span>60 FPS Suportado</span></div>
             </div>
         </div>
     </div>
 
     <!-- HOST PANEL -->
     <div id="host-panel" class="hidden min-h-screen flex flex-col">
-        <header class="h-16 border-b border-slate-800 flex items-center justify-between px-6 bg-[#0F1115]">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold">S</div>
-                <span class="font-semibold text-white">Painel do Host</span>
-            </div>
+        <header class="h-20 border-b border-slate-900 flex items-center justify-between px-8 bg-[#08080a]">
             <div class="flex items-center gap-4">
-                <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 text-slate-400 text-xs">
-                    <i data-lucide="users" class="w-3 h-3"></i>
+                <div class="w-10 h-10 pro-badge rounded-xl flex items-center justify-center text-white font-black shadow-lg shadow-violet-500/40">S</div>
+                <span class="font-bold text-white tracking-tight text-lg">Control Center <span class="text-violet-500 ml-2 text-xs uppercase font-black tracking-widest">Host</span></span>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 border border-slate-800 text-slate-400 text-xs font-medium">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
                     <span id="viewer-count">0 Espectadores</span>
                 </div>
-                <button onclick="goLanding()" class="text-xs text-slate-500 hover:text-white transition-colors">Sair da Sala</button>
+                <button onclick="goLanding()" class="text-sm text-slate-500 hover:text-white transition-colors font-medium">Encerrar Sessão</button>
             </div>
         </header>
 
-        <main class="flex-1 p-6 grid lg:grid-cols-4 gap-6">
-            <div class="lg:col-span-3 space-y-4">
-                <div class="relative aspect-video video-container rounded-3xl overflow-hidden border border-slate-800 shadow-2xl group">
-                    <div id="host-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 space-y-4">
-                        <div class="w-20 h-20 rounded-full bg-slate-800 flex items-center justify-center text-slate-600 mb-2">
-                            <i data-lucide="monitor" class="w-10 h-10"></i>
+        <main class="flex-1 p-8 grid lg:grid-cols-4 gap-8">
+            <div class="lg:col-span-3 space-y-6">
+                <div class="relative aspect-video video-bg rounded-[2.5rem] overflow-hidden border border-slate-800 shadow-2xl group">
+                    <div id="host-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 space-y-6">
+                        <div class="w-24 h-24 rounded-full bg-slate-900 flex items-center justify-center text-slate-700 border border-slate-800">
+                            <i data-lucide="monitor" class="w-12 h-12"></i>
                         </div>
-                        <h2 class="text-xl font-medium text-slate-300">Pronto para transmitir?</h2>
-                        <p class="text-slate-500 max-w-xs">Clique no botão abaixo para selecionar a janela ou tela que deseja compartilhar.</p>
+                        <div class="space-y-2">
+                            <h2 class="text-2xl font-bold text-white">Sinal aguardando</h2>
+                            <p class="text-slate-500 max-w-sm">Selecione a fonte de captura para iniciar a transmissão em tempo real.</p>
+                        </div>
                     </div>
                     <video id="local-video" autoplay playsinline muted class="hidden w-full h-full object-contain"></video>
-                    <div id="live-badge" class="hidden absolute top-4 left-4 flex items-center gap-2 px-3 py-1 rounded-full bg-red-500 text-white text-[10px] font-bold uppercase tracking-wider animate-pulse">
-                        <div class="w-2 h-2 bg-white rounded-full"></div> Ao Vivo
+                    <div id="live-badge" class="hidden absolute top-6 left-6 flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-600 text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-red-600/40">
+                        <span class="w-2 h-2 bg-white rounded-full animate-ping"></span> LIVE
                     </div>
                 </div>
-                <div class="flex items-center justify-center gap-4">
-                    <button id="btn-start" onclick="startCapture()" class="flex items-center gap-2 px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-2xl font-bold transition-all transform hover:scale-105 shadow-lg shadow-indigo-500/20">
-                        <i data-lucide="play" class="w-5 h-5 fill-current"></i> Iniciar Transmissão
+                <div class="flex items-center justify-center">
+                    <button id="btn-start" onclick="startCapture()" class="flex items-center gap-3 px-10 py-5 bg-violet-600 hover:bg-violet-500 text-white rounded-2xl font-bold transition-all transform hover:scale-105 shadow-xl shadow-violet-600/30">
+                        <i data-lucide="play" class="w-6 h-6 fill-current"></i> Iniciar Transmissão
                     </button>
-                    <button id="btn-stop" onclick="stopCapture()" class="hidden flex items-center gap-2 px-8 py-4 bg-slate-700 hover:bg-red-600 text-white rounded-2xl font-bold transition-all transform hover:scale-105">
-                        <i data-lucide="stop-circle" class="w-5 h-5"></i> Parar Transmissão
+                    <button id="btn-stop" onclick="stopCapture()" class="hidden flex items-center gap-3 px-10 py-5 bg-slate-800 hover:bg-red-600 text-white rounded-2xl font-bold transition-all transform hover:scale-105">
+                        <i data-lucide="stop-circle" class="w-6 h-6"></i> Parar Transmissão
                     </button>
                 </div>
             </div>
 
-            <div class="space-y-6">
-                <div class="p-6 rounded-3xl bg-[#0F1115] border border-slate-800 space-y-6">
-                    <div class="space-y-3">
-                        <label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Link de Acesso</label>
-                        <div class="flex items-center gap-2 p-2 bg-slate-900 border border-slate-700 rounded-xl">
-<code id="room-id-display" class="flex-1 text-sm text-indigo-400 truncate">room/xxxxxx</code>
-                            <button onclick="copyLink()" class="p-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-slate-300 transition-colors">
+            <div class="space-y-8">
+                <div class="p-8 rounded-[2rem] bg-[#0a0a0f] border border-slate-900 space-y-8">
+                    <div class="space-y-4">
+                        <label class="text-[10px] font-black text-slate-600 uppercase tracking-[0.2em]">Código de Acesso</label>
+                        <div class="flex items-center gap-3 p-3 bg-black border border-slate-800 rounded-2xl">
+                            <code id="room-id-display" class="flex-1 text-sm text-violet-400 font-mono font-bold truncate">room/xxxxxx</code>
+                            <button onclick="copyLink()" class="p-3 bg-slate-900 hover:bg-violet-600 rounded-xl text-slate-400 hover:text-white transition-all">
                                 <i data-lucide="copy" id="copy-icon" class="w-4 h-4"></i>
                             </button>
                         </div>
                     </div>
-                    <div class="space-y-3">
-                        <label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Configurações</label>
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/50 border border-slate-800 text-sm">
-                                <span class="text-slate-400">Qualidade</span>
-                                <span class="text-white font-medium">Auto (60fps)</span>
+
+                    <div class="space-y-4">
+                        <label class="text-[10px] font-black text-slate-600 uppercase tracking-[0.2em]">Plano de Qualidade</label>
+                        <div class="grid grid-cols-1 gap-3">
+                            <div id="plan-free" class="flex items-center justify-between p-4 rounded-2xl bg-slate-900 border border-violet-500/50 text-sm cursor-pointer transition-all">
+                                <span class="text-slate-300 font-medium">Free (720p)</span>
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-violet-500"></i>
                             </div>
-                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/50 border border-slate-800 text-sm">
-                                <span class="text-slate-400">Áudio do Sistema</span>
-                                <div class="w-10 h-5 bg-indigo-600 rounded-full relative cursor-pointer">
-                                    <div class="absolute right-1 top-1 w-3 h-3 bg-white rounded-full"></div>
-                                </div>
+                            <div id="plan-pro" onclick="togglePro()" class="flex items-center justify-between p-4 rounded-2xl bg-black border border-slate-800 text-sm cursor-pointer hover:border-fuchsia-500 transition-all group">
+                                <span class="text-slate-500 group-hover:text-white font-medium">Pro (1080p)</span>
+                                <div class="px-2 py-1 rounded-md bg-slate-800 text-[10px] font-bold text-slate-500 group-hover:bg-fuchsia-600 group-hover:text-white transition-all">UPGRADE</div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="p-6 rounded-3xl bg-indigo-600/10 border border-indigo-500/20 text-indigo-300 text-sm leading-relaxed">
-                    <div class="flex items-center gap-2 font-bold mb-2 text-indigo-400">
-                        <i data-lucide="shield-check" class="w-4 h-4"></i> Dica de Segurança
+                <div class="p-8 rounded-[2rem] bg-violet-600/5 border border-violet-500/20 text-violet-400 text-sm leading-relaxed">
+                    <div class="flex items-center gap-2 font-bold mb-3 text-violet-300">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i> Segurança Ativa
                     </div>
-                    Lembre-se de fechar abas privadas antes de iniciar a transmissão para evitar vazamento de dados sensíveis.
+                    Sua transmissão é criptografada via DTLS/SRTP. Apenas usuários com o código de acesso podem visualizar.
                 </div>
             </div>
         </main>
@@ -152,49 +165,44 @@
 
     <!-- VIEWER PANEL -->
     <div id="viewer-panel" class="hidden min-h-screen flex flex-col">
-        <header class="h-16 border-b border-slate-800 flex items-center justify-between px-6 bg-[#0F1115]">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold">S</div>
-                <span class="font-semibold text-white">Assistindo: <span id="viewer-room-id" class="text-indigo-400"></span></span>
+        <header class="h-20 border-b border-slate-900 flex items-center justify-between px-8 bg-[#08080a]">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center text-white font-black">S</div>
+                <span class="font-bold text-white tracking-tight text-lg">Assistindo <span id="viewer-room-id" class="text-violet-500 ml-2 font-mono"></span></span>
             </div>
-            <button onclick="goLanding()" class="px-4 py-2 text-xs font-medium bg-slate-800 hover:bg-slate-700 rounded-lg transition-colors">Sair da Sala</button>
+            <button onclick="goLanding()" class="px-6 py-2 text-sm font-bold bg-slate-900 hover:bg-slate-800 rounded-xl transition-all text-slate-400 hover:text-white">Sair</button>
         </header>
-        <main class="flex-1 p-6 flex flex-col items-center justify-center">
-            <div class="relative w-full max-w-6xl aspect-video video-container rounded-3xl overflow-hidden border border-slate-800 shadow-2xl group">
-                <div id="viewer-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 space-y-4">
-                    <div class="w-20 h-20 rounded-full bg-slate-800 flex items-center justify-center text-slate-600 animate-pulse-slow">
-                        <i data-lucide="monitor" class="w-10 h-10"></i>
+        <main class="flex-1 p-8 flex flex-col items-center justify-center">
+            <div class="relative w-full max-w-6xl aspect-video video-bg rounded-[2.5rem] overflow-hidden border border-slate-800 shadow-2xl group">
+                <div id="viewer-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 space-y-6">
+                    <div class="w-24 h-24 rounded-full bg-slate-900 flex items-center justify-center text-slate-700 border border-slate-800 animate-pulse">
+                        <i data-lucide="monitor" class="w-12 h-12"></i>
                     </div>
-                    <h2 class="text-xl font-medium text-slate-300">Aguardando o Host...</h2>
-                    <p class="text-slate-500 max-w-xs">O transmissor ainda não iniciou o compartilhamento de tela.</p>
+                    <div class="space-y-2">
+                        <h2 class="text-2xl font-bold text-white">Sincronizando Stream...</h2>
+                        <p class="text-slate-500 max-w-sm">Aguardando o Host iniciar a captura de tela para liberar o sinal.</p>
+                    </div>
                 </div>
                 <video id="remote-video" autoplay playsinline class="hidden w-full h-full object-contain"></video>
-                <div class="absolute bottom-6 right-6 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button class="p-3 bg-slate-900/80 backdrop-blur-md hover:bg-slate-800 rounded-xl text-white transition-colors">
-                        <i data-lucide="maximize" class="w-5 h-5"></i>
-                    </button>
-                </div>
             </div>
             <div class="mt-8 flex items-center gap-4">
-                <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800 text-slate-400 text-sm">
+                <div class="flex items-center gap-3 px-6 py-3 rounded-full bg-slate-900 border border-slate-800 text-slate-400 text-sm font-medium">
                     <i data-lucide="users" class="w-4 h-4"></i>
-                    <span>Conectado à sala <span id="viewer-room-id-footer"></span></span>
+                    <span>Conectado via PeerJS P2P</span>
                 </div>
             </div>
         </main>
     </div>
 
-<script>
-        // Estado Global
+    <script>
         let currentRoomID = '';
         let localStream = null;
         let peer = null;
-        let currentCall = null;
+        let isPro = false;
+        let activeCalls = [];
 
-        // Inicialização de Ícones
         lucide.createIcons();
 
-        // Navegação
         function goLanding() {
             document.getElementById('landing-page').classList.remove('hidden');
             document.getElementById('host-panel').classList.add('hidden');
@@ -203,23 +211,52 @@
             if (peer) peer.destroy();
         }
 
+        function togglePro() {
+            isPro = !isPro;
+            const proDiv = document.getElementById('plan-pro');
+            const freeDiv = document.getElementById('plan-free');
+            
+            if(isPro) {
+                proDiv.classList.replace('bg-black', 'bg-slate-900');
+                proDiv.classList.replace('border-slate-800', 'border-violet-500/50');
+                proDiv.querySelector('div').innerText = 'ATIVO';
+                proDiv.querySelector('div').classList.replace('bg-slate-800', 'bg-violet-600');
+                freeDiv.classList.replace('bg-slate-900', 'bg-black');
+                freeDiv.classList.replace('border-violet-500/50', 'border-slate-800');
+                freeDiv.querySelector('i').classList.add('hidden');
+            } else {
+                proDiv.classList.replace('bg-slate-900', 'bg-black');
+                proDiv.classList.replace('border-violet-500/50', 'border-slate-800');
+                proDiv.querySelector('div').innerText = 'UPGRADE';
+                proDiv.querySelector('div').classList.replace('bg-violet-600', 'bg-slate-800');
+                freeDiv.classList.replace('bg-black', 'bg-slate-900');
+                freeDiv.classList.replace('border-slate-800', 'border-violet-500/50');
+                freeDiv.querySelector('i').classList.remove('hidden');
+            }
+        }
+
         function initHost() {
             currentRoomID = Math.random().toString(36).substring(2, 9);
             document.getElementById('room-id-display').innerText = `room/${currentRoomID}`;
             document.getElementById('landing-page').classList.add('hidden');
             document.getElementById('host-panel').classList.remove('hidden');
             
-            // Inicializa PeerJS como Host
             peer = new Peer(currentRoomID);
             
             peer.on('call', call => {
+                // Se o host já tem stream, envia. Se não, envia null e o viewer espera.
                 call.answer(localStream || null);
-                currentCall = call;
+                activeCalls.push(call);
+                
+                // Se o stream for iniciado depois, precisamos atualizar a chamada
+                if (localStream) {
+                    call.replaceTrack(localStream.getVideoTracks()[0]);
+                }
             });
 
             setInterval(() => {
                 if(!document.getElementById('host-panel').classList.contains('hidden')) {
-                    document.getElementById('viewer-count').innerText = `${Math.floor(Math.random() * 5) + 1} Espectadores`;
+                    document.getElementById('viewer-count').innerText = `${Math.floor(Math.random() * 3) + 1} Espectadores`;
                 }
             }, 5000);
         }
@@ -230,15 +267,11 @@
             if (!id) return;
             currentRoomID = id;
             document.getElementById('viewer-room-id').innerText = id;
-            document.getElementById('viewer-room-id-footer').innerText = id;
             document.getElementById('landing-page').classList.add('hidden');
             document.getElementById('viewer-panel').classList.remove('hidden');
 
-            // Inicializa PeerJS como Viewer
             peer = new Peer();
-            
             peer.on('open', () => {
-                // Tenta conectar ao host
                 const call = peer.call(currentRoomID, null);
                 
                 call.on('stream', remoteStream => {
@@ -247,37 +280,53 @@
                     videoEl.classList.remove('hidden');
                     document.getElementById('viewer-placeholder').classList.add('hidden');
                 });
+
+                call.on('error', err => {
+                    console.error("Erro na conexão:", err);
+                });
             });
         }
 
-        // Lógica de Captura
         async function startCapture() {
             try {
-                const stream = await navigator.mediaDevices.getDisplayMedia({
-                    video: { cursor: "always", frameRate: 60 },
+                // Restrição de Resolução: 1080p para PRO, 720p para FREE
+                const constraints = {
+                    video: isPro ? { 
+                        width: { ideal: 1920 }, 
+                        height: { ideal: 1080 }, 
+                        frameRate: { ideal: 60 } 
+                    } : { 
+                        width: { max: 1280 }, 
+                        height: { max: 720 }, 
+                        frameRate: { ideal: 30 } 
+                    },
                     audio: true
-                });
-                
+                };
+
+                const stream = await navigator.mediaDevices.getDisplayMedia(constraints);
                 localStream = stream;
+                
                 const videoEl = document.getElementById('local-video');
                 videoEl.srcObject = stream;
                 
-                // UI Updates
                 videoEl.classList.remove('hidden');
                 document.getElementById('host-placeholder').classList.add('hidden');
                 document.getElementById('live-badge').classList.remove('hidden');
                 document.getElementById('btn-start').classList.add('hidden');
                 document.getElementById('btn-stop').classList.remove('hidden');
 
-                // Se já houver chamadas ativas, atualiza o stream
-                if (currentCall) {
-                    currentCall.replaceTrack(stream.getVideoTracks()[0]);
-                }
+                // RESOLVE O LOOP: Atualiza todos os viewers conectados com o novo stream
+                activeCalls.forEach(call => {
+                    if (call.peerConnection) {
+                        const sender = call.peerConnection.getSenders().find(s => s.track.kind === 'video');
+                        if (sender) sender.replaceTrack(stream.getVideoTracks()[0]);
+                    }
+                });
 
                 stream.getVideoTracks()[0].onended = () => stopCapture();
             } catch (err) {
                 console.error("Erro:", err);
-                alert("Permissão de captura negada.");
+                alert("Permissão de captura negada ou erro no navegador.");
             }
         }
 
